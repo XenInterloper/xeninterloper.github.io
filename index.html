@@ -55,9 +55,9 @@
     max-width: 980px; height: 100%; margin: 0 auto; padding: 0 22px;
     display: flex; align-items: center; justify-content: space-between;
   }
-  .brand { font-weight: 600; font-size: 15px; color: var(--text); }
+  .brand { font-weight: 600; font-size: 18px; color: var(--text); }
   .brand:hover { text-decoration: none; }
-  .nav-links a { color: var(--text); opacity: .75; font-size: 12px; margin-left: 26px; }
+  .nav-links a { color: var(--text); opacity: .8; font-size: 15px; margin-left: 28px; }
   .nav-links a:hover { opacity: 1; text-decoration: none; color: var(--cyan); }
 
   /* ---------- Layout ---------- */
@@ -112,6 +112,22 @@
     background: linear-gradient(90deg, var(--cyan), var(--violet) 50%, var(--pink));
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
+  .hero-actions {
+    position: absolute; left: 0; right: 0; bottom: 64px;
+    display: flex; justify-content: center; gap: 14px;
+    animation: rise-text .9s cubic-bezier(.2,.7,.2,1) .45s both;
+  }
+  .hero-btn {
+    min-width: 132px; padding: 13px 26px; border-radius: 980px; text-align: center;
+    font-size: 17px; font-weight: 500; color: var(--text);
+    background: rgba(20, 26, 46, .55);
+    border: 1px solid rgba(232,234,244,.25);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    transition: background .2s, box-shadow .2s, border-color .2s;
+  }
+  .hero-btn:hover { text-decoration: none; background: rgba(20, 26, 46, .75); border-color: rgba(232,234,244,.45); }
+  .hero-btn.primary { background: var(--cyan); border-color: var(--cyan); color: var(--bg); box-shadow: 0 0 24px rgba(111,227,225,.3); }
+  .hero-btn.primary:hover { box-shadow: 0 0 34px rgba(111,227,225,.55); }
   /* The solid surface at the bottom of the hero. Its top edge is the first platform. */
   .hero-ledge {
     position: absolute; left: 0; right: 0; bottom: 0; height: 16px;
@@ -214,7 +230,7 @@
     list-style: none; padding: 0; display: flex; justify-content: center; flex-wrap: wrap; row-gap: 6px;
   }
   .foot-contact li + li::before, .foot-links li + li::before { content: "·"; margin: 0 12px; color: var(--muted); }
-  .foot-contact { margin: 0 0 26px; font-size: 18px; scroll-margin-top: 48px; }
+  .foot-contact { margin: 0 0 26px; font-size: 20px; scroll-margin-top: 48px; }
   .foot-contact a { color: var(--text); }
   .foot-contact a:hover { color: var(--cyan); text-decoration: none; }
   .foot-links { margin: 0 0 12px; }
@@ -222,6 +238,8 @@
   .foot-links a { color: var(--text); opacity: .8; }
   .foot-links a:hover { color: var(--cyan); opacity: 1; }
   .copyright { margin: 0; }
+  .copyright a { color: var(--text); opacity: .8; }
+  .copyright a:hover { color: var(--cyan); opacity: 1; }
 
   .hoop-wrap {
     position: absolute; top: 0; width: 180px; text-align: right;
@@ -302,7 +320,7 @@
     width: calc(100% - 44px); max-width: 936px;
     background: var(--line-solid);
     --moon-size: 110px;
-    clip-path: inset(-60px 0); /* cut off at the line's ends; room above/below for cracks and rocks */
+    overflow-x: clip; /* cut off at the line's ends (without widening the page); cracks and rocks still show above/below */
   }
   .moon-divider.impact { animation: crack-shake .5s cubic-bezier(.3,.7,.4,1); }
   /* Cracks, centered on the impact point (one moon-width in from the right end). */
@@ -482,7 +500,10 @@
     .projects-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 640px) {
-    .nav-links a { margin-left: 16px; }
+    .brand { font-size: 16px; }
+    .nav-links a { font-size: 14px; margin-left: 14px; }
+    .hero-actions { bottom: 140px; } /* clear the box of balls */
+    .hero-btn { min-width: 112px; padding: 12px 20px; font-size: 16px; }
     .lab { width: calc(100% - 32px); }
     .moon { width: 84px; height: 84px; }
     .moon-divider { --moon-size: 84px; }
@@ -549,15 +570,19 @@
     <p class="hero-kicker">Hello, I'm</p>
     <h1><span class="neon-text">Michael Kosinski</span></h1>
   </div>
+  <div class="hero-actions">
+    <a class="hero-btn primary" href="Michael_Kosinski_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a class="hero-btn" href="#contact">Contact</a>
+  </div>
   <!-- The box of balls and the starter ball sit on this ledge (the page's first platform). -->
   <div class="hero-ledge" data-platform></div>
 </header>
 
 <section class="intro" id="about">
   <div class="wrap">
-    <p class="lead">Lead paragraph placeholder. One or two confident sentences about who you are and what you do.</p>
-    <p>Second paragraph placeholder. More detail about your background, interests, or the kind of work you enjoy. Replace this text later.</p>
-    <p>Third paragraph placeholder. What you're working on now, what you're looking for, or anything else you'd like visitors to know.</p>
+    <p class="lead">I am a software and hardware engineer with a passion for bringing ideas to life, demonstrated success operating in and leading teams in technical projects, and experience with ethical AI-assisted workflows.</p>
+    <p>I studied Computer Engineering at the Illinois Institute of Technology, where I built a strong foundation in a wide variety of topics, including data structures, computer networking, database organization, systems programming, cybersecurity, embedded systems, and VLSI design. My meticulous attention to detail and strong work ethic earned me longtime recognizance on the Dean's List and cum laude distinction upon receiving my degree.</p>
+    <p>Since graduating, I have continued to expand my skillset, such as by studying cloud engineering with AWS, adept and ethical AI workflow implementations with Google, and FPGA design in VHDL and Verilog with the University of Colorado Boulder. I have also honed my skills in a variety of personal projects — this website included. My favorite tools to work with include Java, Python, C#, and PostgreSQL, but I am eager to apply my entire wealth of technical knowledge and problem-solving skills to any sort of innovative software or hardware development projects.</p>
   </div>
 </section>
 
@@ -662,7 +687,7 @@
     <li><a href="#top" id="back-to-top">Back to top</a></li>
     <li><a id="destroy-link" href="#" target="_blank" rel="noopener">Destroy my website</a></li>
   </ul>
-  <p class="copyright">© 2026 Michael Kosinski. All rights reserved.</p>
+  <p class="copyright">Open source under the <a href="https://github.com/xeninterloper/xeninterloper.github.io/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</p>
 
   <div class="hoop-wrap">
     <!-- Drawn in a 240×330 coordinate space; the script scales HOOP geometry to the rendered size.
