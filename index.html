@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Michael Kosinski</title>
+<title>Michael Kosinski | Software Development, Embedded Systems, &amp; Digital Design</title>
 <!-- Apple's own typeface (SF Pro) is used automatically on Apple devices.
      Everywhere else we fall back to Inter, which has a very similar feel. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -177,22 +177,34 @@
     color: var(--text);
     transition: border-color .2s, box-shadow .2s;
   }
-  .project:hover {
+  a.project:hover {
     text-decoration: none; border-color: rgba(111,227,225,.35);
     box-shadow: 0 12px 40px rgba(111,227,225,.10);
   }
-  .project .visual { aspect-ratio: 16 / 10; }
-  .project .visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* 16:9 photo slot: the gradient shows until the image file exists. */
+  .project .visual { position: relative; aspect-ratio: 16 / 9; }
+  .project .visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .project .visual:not(:has(img))::after {
+    content: "16:9 photo"; position: absolute; right: 12px; bottom: 10px;
+    font-size: 11px; font-weight: 500; color: rgba(10,12,22,.55);
+  }
   .v1 { background: linear-gradient(135deg, var(--cyan), var(--violet)); }
   .v2 { background: linear-gradient(135deg, var(--pink), var(--amber)); }
   .v3 { background: linear-gradient(135deg, var(--violet), var(--pink)); }
   .v4 { background: linear-gradient(135deg, var(--amber), var(--cyan)); }
   .v5 { background: linear-gradient(135deg, var(--violet), var(--cyan) 70%); }
   .v6 { background: linear-gradient(135deg, var(--pink), var(--violet)); }
-  .project .meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px 20px; }
-  .project h3 { font-size: 19px; letter-spacing: -0.015em; margin: 0; }
+  .project-body { padding: 18px 22px 22px; }
+  .project h3 { font-size: 19px; letter-spacing: -0.015em; line-height: 1.25; margin: 0; }
   .project .gh { color: var(--muted); font-size: 13px; white-space: nowrap; }
-  .project:hover .gh { color: var(--cyan); }
+  a.project:hover .gh { color: var(--cyan); }
+  .project-sub { display: flex; justify-content: space-between; gap: 12px; margin: 6px 0 12px; font-size: 13px; color: var(--violet); }
+  .project-body > p:not(.project-sub) { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .tags { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags li {
+    font-size: 12px; font-weight: 500; color: var(--text);
+    padding: 4px 9px; border-radius: 980px; background: rgba(255,255,255,.07);
+  }
 
   /* ---------- Skills ---------- */
   .certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 64px; }
@@ -201,24 +213,25 @@
     background: var(--panel); border: 1px solid var(--panel-line); border-radius: 18px;
     color: var(--text); transition: border-color .2s;
   }
-  .cert:hover { text-decoration: none; border-color: rgba(165,150,242,.45); }
-  .cert-badge { flex: none; width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--violet), var(--cyan)); }
-  .cert-name { display: block; font-size: 15px; font-weight: 600; }
-  .cert-issuer { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
-  .cert::after { content: "↗"; margin-left: auto; color: var(--muted); }
+  a.cert:hover { text-decoration: none; border-color: rgba(165,150,242,.45); }
+  .cert-logo { flex: none; width: 44px; height: 44px; object-fit: contain; }
+  .cert-name { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .cert-issuer { display: block; font-size: 13px; color: var(--muted); margin-top: 3px; }
+  a.cert::after { content: "↗"; margin-left: auto; padding-left: 6px; color: var(--muted); }
 
   .skills { padding-bottom: 350px; } /* room for the hoop standing on the footer */
-  .skills-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  /* 5 per row; a short last row is centered */
+  .skills-grid { --cols: 7; --gap: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
   .skill {
+    flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
     aspect-ratio: 1 / 1; /* perfect squares */
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-    background: var(--panel); border: 1px solid var(--panel-line); border-radius: 22px;
-    padding: 10px; text-align: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    background: var(--panel); border: 1px solid var(--panel-line); border-radius: 18px;
+    padding: 8px; text-align: center;
   }
-  /* Placeholder until real icons go in: replace the span with an <img> or <svg>. */
-  .skill-icon { width: 42%; max-width: 56px; aspect-ratio: 1 / 1; border-radius: 14px; border: 1.5px dashed rgba(232,234,244,.22); }
-  .skill-icon img, .skill-icon svg { width: 100%; height: 100%; }
-  .skill-name { font-size: 14px; font-weight: 500; }
+  .skill img { width: 44%; max-width: 56px; aspect-ratio: 1 / 1; object-fit: contain; }
+  .skill img.wide { width: 76%; max-width: 96px; }
+  .skill-name { font-size: 13px; font-weight: 500; line-height: 1.25; }
 
   /* ---------- Footer + hoop ---------- */
   footer {
@@ -498,6 +511,7 @@
 
   @media (max-width: 900px) {
     .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    .skills-grid { --cols: 5; }
   }
   @media (max-width: 640px) {
     .brand { font-size: 16px; }
@@ -512,7 +526,7 @@
     .toolbox button svg { width: 18px; height: 18px; }
     .hero-photo { border-radius: 20px; }
     .projects-grid { grid-template-columns: 1fr; }
-    .skills-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .skills-grid { --cols: 3; --gap: 12px; }
     footer { text-align: left; padding-right: 206px; }
     .foot-contact, .foot-links { justify-content: flex-start; }
   }
@@ -572,7 +586,7 @@
   </div>
   <div class="hero-actions">
     <a class="hero-btn primary" href="Michael_Kosinski_Resume.pdf" target="_blank" rel="noopener">Resume</a>
-    <a class="hero-btn" href="#contact">Contact</a>
+    <a class="hero-btn primary" href="#contact">Contact</a>
   </div>
   <!-- The box of balls and the starter ball sit on this ledge (the page's first platform). -->
   <div class="hero-ledge" data-platform></div>
@@ -580,9 +594,9 @@
 
 <section class="intro" id="about">
   <div class="wrap">
-    <p class="lead">I am a software and hardware engineer with a passion for bringing ideas to life, demonstrated success operating in and leading teams in technical projects, and experience with ethical AI-assisted workflows.</p>
-    <p>I studied Computer Engineering at the Illinois Institute of Technology, where I built a strong foundation in a wide variety of topics, including data structures, computer networking, database organization, systems programming, cybersecurity, embedded systems, and VLSI design. My meticulous attention to detail and strong work ethic earned me longtime recognizance on the Dean's List and cum laude distinction upon receiving my degree.</p>
-    <p>Since graduating, I have continued to expand my skillset, such as by studying cloud engineering with AWS, adept and ethical AI workflow implementations with Google, and FPGA design in VHDL and Verilog with the University of Colorado Boulder. I have also honed my skills in a variety of personal projects — this website included. My favorite tools to work with include Java, Python, C#, and PostgreSQL, but I am eager to apply my entire wealth of technical knowledge and problem-solving skills to any sort of innovative software or hardware development projects.</p>
+    <p class="lead">I am a software and hardware engineer with a passion for bringing ideas to fruition, demonstrated success in operating as part of and leading teams in technical projects, and experience with ethical AI-assisted workflows.</p>
+    <p>I studied Computer Engineering at the Illinois Institute of Technology, where I built a strong foundation in a wide variety of topics, including data structures, computer networking, database organization, systems programming, cybersecurity, embedded systems, and VLSI design. My meticulous attention to detail and strong work ethic earned me longtime recognition on the Dean's List and cum laude distinction upon receiving my degree.</p>
+    <p>Since graduating, I have continued to expand my skillset, such as by studying cloud engineering with AWS, adept and ethical AI workflow implementations with Google, and FPGA design in VHDL and Verilog with the University of Colorado Boulder. I have also honed my skills in a variety of personal projects — this website included. My favorite tools to work with include Java, Python, C#, and PostgreSQL, but I am eager to apply my entire wealth of technical knowledge and problem-solving skills to all sorts of innovative software or hardware development projects.</p>
   </div>
 </section>
 
@@ -608,32 +622,62 @@
 <section id="projects">
   <div class="wrap">
     <h2 class="section-title">Projects</h2>
-    <!-- Each card links to its GitHub repo. Swap the .visual div's content for an <img> when ready. -->
+    <!-- Photos: drop 16:9 images into assets/projects/ using the filenames below. -->
     <div class="projects-grid">
-      <a class="project" href="https://github.com/xeninterloper/project-one" target="_blank" rel="noopener" data-platform data-platform-inset="14">
-        <div class="visual v1"></div>
-        <div class="meta"><h3>Project One</h3><span class="gh">GitHub ↗</span></div>
+      <a class="project" href="https://github.com/XenInterloper/The-Mimic" target="_blank" rel="noopener" data-platform data-platform-inset="14">
+        <div class="visual v1"><img src="assets/projects/the-mimic.jpg" alt="The Mimic" loading="lazy" onerror="this.remove()"></div>
+        <div class="project-body">
+          <h3>The Mimic</h3>
+          <p class="project-sub"><span>Personal project</span><span class="gh">GitHub ↗</span></p>
+          <p>A Discord bot which converses with Discord server members. It reads messages sent by the server members and uses that information to learn how to speak, by stringing together sentences out of learned words using a Markov chain technique. By nature of that method, its responses don't always make perfect sense, which leads to amusing moments. The bot is written in Python with a PostgreSQL database forming the word-learning backend.</p>
+          <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>Discord</li><li>Markov Chains</li></ul>
+        </div>
       </a>
-      <a class="project" href="https://github.com/xeninterloper/project-two" target="_blank" rel="noopener" data-platform data-platform-inset="14">
-        <div class="visual v2"></div>
-        <div class="meta"><h3>Project Two</h3><span class="gh">GitHub ↗</span></div>
+      <a class="project" href="https://github.com/XenInterloper/Smart-Shade-Window" target="_blank" rel="noopener" data-platform data-platform-inset="14">
+        <div class="visual v2"><img src="assets/projects/smart-shade.jpg" alt="Smart light-sensing window shade" loading="lazy" onerror="this.remove()"></div>
+        <div class="project-body">
+          <h3>Smart Light-Sensing Window Shade</h3>
+          <p class="project-sub"><span>ECE 441 · Team Leader · Fall 2025</span><span class="gh">GitHub ↗</span></p>
+          <p>A Raspberry Pi runs a Python service that drives two NEMA 17 stepper motors, one for a sunshade and one for a blackout shade, through an Adafruit motor HAT. Up to five VEML7700 light sensors mounted at different heights share the I²C bus through a TCA9548A multiplexer. When a sensor reads above the sunlight threshold, the shade rolls to that sensor’s calibrated position, so it only covers as far down as the direct sun reaches. A Flask REST API serves a web app for switching between automatic, scheduled and manual modes, running setup and editing schedules, with settings saved as JSON and remote access over Tailscale.</p>
+          <ul class="tags"><li>Raspberry Pi</li><li>Python</li><li>Flask</li><li>CircuitPython</li><li>I²C</li><li>Tailscale</li></ul>
+        </div>
       </a>
-      <a class="project" href="https://github.com/xeninterloper/project-three" target="_blank" rel="noopener" data-platform data-platform-inset="14">
-        <div class="visual v3"></div>
-        <div class="meta"><h3>Project Three</h3><span class="gh">GitHub ↗</span></div>
-      </a>
-      <a class="project" href="https://github.com/xeninterloper/project-four" target="_blank" rel="noopener" data-platform data-platform-inset="14">
-        <div class="visual v4"></div>
-        <div class="meta"><h3>Project Four</h3><span class="gh">GitHub ↗</span></div>
-      </a>
-      <a class="project" href="https://github.com/xeninterloper/project-five" target="_blank" rel="noopener" data-platform data-platform-inset="14">
-        <div class="visual v5"></div>
-        <div class="meta"><h3>Project Five</h3><span class="gh">GitHub ↗</span></div>
-      </a>
-      <a class="project" href="https://github.com/xeninterloper/project-six" target="_blank" rel="noopener" data-platform data-platform-inset="14">
-        <div class="visual v6"></div>
-        <div class="meta"><h3>Project Six</h3><span class="gh">GitHub ↗</span></div>
-      </a>
+      <article class="project" data-platform data-platform-inset="14">
+        <div class="visual v3"><img src="assets/projects/asic-flow.jpg" alt="ASIC chip layout" loading="lazy" onerror="this.remove()"></div>
+        <div class="project-body">
+          <h3>ASIC Design Flow for CPU Architectures</h3>
+          <p class="project-sub"><span>ECE 429 · Fall 2025</span></p>
+          <p>A Verilog CPU design taken from RTL all the way to a finished chip layout. Synopsys Design Compiler synthesizes the RTL into a gate-level netlist of standard cells, and Formality checks that the netlist is logically equivalent to the original design. Cadence Innovus then handles floorplanning, placement and routing, with timing, power and area re-analyzed after each stage, and the final layout is completed in Cadence Virtuoso. A custom comparator module added in Verilog was used to weigh speed, power and area trade-offs.</p>
+          <ul class="tags"><li>Verilog</li><li>Design Compiler</li><li>Formality</li><li>Innovus</li><li>Virtuoso</li><li>DVE</li></ul>
+        </div>
+      </article>
+      <article class="project" data-platform data-platform-inset="14">
+        <div class="visual v4"><img src="assets/projects/mips-datapath.jpg" alt="MIPS datapath" loading="lazy" onerror="this.remove()"></div>
+        <div class="project-body">
+          <h3>MIPS Single-Cycle Datapath</h3>
+          <p class="project-sub"><span>ECE 485 · Fall 2025</span></p>
+          <p>A processor that runs a subset of the MIPS instruction set, finishing every instruction in a single clock cycle. The program counter fetches each instruction from instruction memory, and a control unit decodes its opcode into the signals that steer the rest of the datapath: register file reads, the ALU operation, data-memory loads and stores, and which result gets written back. Each block is its own VHDL entity wired together in a top-level design, verified in Vivado by running test programs and inspecting the waveforms of every component.</p>
+          <ul class="tags"><li>VHDL</li><li>Vivado</li><li>MIPS</li><li>Digital Logic</li></ul>
+        </div>
+      </article>
+      <article class="project" data-platform data-platform-inset="14">
+        <div class="visual v5"><img src="assets/projects/wan-network.jpg" alt="Network topology" loading="lazy" onerror="this.remove()"></div>
+        <div class="project-body">
+          <h3>Enterprise WAN Design & Simulation</h3>
+          <p class="project-sub"><span>ECE 407 · Fall 2025</span></p>
+          <p>A simulated network connecting several company sites, built in Cisco Packet Tracer. Within each site, VLANs split departments into separate networks carried between switches over 802.1Q trunks, with addressing planned through subnetting. Routers exchange routes with RIPv2, NAT translates private addresses at the edge, and IPsec tunnels encrypt traffic between sites. ACLs, firewall policies and a DMZ for public-facing servers control what can reach what, and every path was tested with ping and traffic tracing.</p>
+          <ul class="tags"><li>Packet Tracer</li><li>VLANs</li><li>802.1Q</li><li>RIPv2</li><li>NAT</li><li>IPsec</li></ul>
+        </div>
+      </article>
+      <article class="project" data-platform data-platform-inset="14">
+        <div class="visual v6"><img src="assets/projects/coding-for-data.jpg" alt="Data visualization" loading="lazy" onerror="this.remove()"></div>
+        <div class="project-body">
+          <h3>Coding for Data</h3>
+          <p class="project-sub"><span>BUS 495 · Global Career Accelerator · Summer 2025</span></p>
+          <p>Analysis of real-world datasets from YouTube, Intel and the Grammys. SQL queries pull and filter the data, Python with Pandas cleans and reshapes it, and Plotly Express turns the results into interactive charts. AI tools were used alongside the analysis to test interpretations before settling on final recommendations.</p>
+          <ul class="tags"><li>SQL</li><li>Python</li><li>Pandas</li><li>Plotly Express</li></ul>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -644,32 +688,65 @@
 
     <h3 class="subhead">Certifications</h3>
     <div class="certs">
-      <a class="cert" href="#" target="_blank" rel="noopener">
-        <span class="cert-badge"></span>
-        <span><span class="cert-name">Certification Name</span><span class="cert-issuer">Issuing Organization · 2026</span></span>
+      <a class="cert" href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank" rel="noopener">
+        <img class="cert-logo" src="assets/icons/aws-cloud-practitioner.png" alt="" loading="lazy">
+        <span><span class="cert-name">AWS Certified Cloud Practitioner</span><span class="cert-issuer">Amazon Web Services · Sept 2026</span></span>
       </a>
-      <a class="cert" href="#" target="_blank" rel="noopener">
-        <span class="cert-badge"></span>
-        <span><span class="cert-name">Certification Name</span><span class="cert-issuer">Issuing Organization · 2025</span></span>
+      <a class="cert" href="https://aws.amazon.com/certification/certified-ai-practitioner/" target="_blank" rel="noopener">
+        <img class="cert-logo" src="assets/icons/aws-ai-practitioner.png" alt="" loading="lazy">
+        <span><span class="cert-name">AWS Certified AI Practitioner</span><span class="cert-issuer">Amazon Web Services · Aug 2026</span></span>
       </a>
-      <a class="cert" href="#" target="_blank" rel="noopener">
-        <span class="cert-badge"></span>
-        <span><span class="cert-name">Certification Name</span><span class="cert-issuer">Issuing Organization · 2024</span></span>
+      <a class="cert" href="https://www.coursera.org/specializations/prompting-essentials-google" target="_blank" rel="noopener">
+        <img class="cert-logo" src="assets/icons/google.svg" alt="" loading="lazy">
+        <span><span class="cert-name">Google Prompting Essentials</span><span class="cert-issuer">Google · Apr 2026</span></span>
       </a>
+      <a class="cert" href="https://grow.google/ai-essentials/" target="_blank" rel="noopener">
+        <img class="cert-logo" src="assets/icons/google.svg" alt="" loading="lazy">
+        <span><span class="cert-name">Google AI Essentials</span><span class="cert-issuer">Google · Feb 2026</span></span>
+      </a>
+      <a class="cert" href="https://www.coursera.org/learn/fpga-hardware-description-languages" target="_blank" rel="noopener">
+        <img class="cert-logo" src="assets/icons/cu-boulder.png" alt="" loading="lazy">
+        <span><span class="cert-name">Hardware Description Languages for FPGA Design</span><span class="cert-issuer">University of Colorado Boulder · Feb 2026</span></span>
+      </a>
+      <div class="cert">
+        <img class="cert-logo" src="assets/icons/illinois-tech.png" alt="" loading="lazy">
+        <span><span class="cert-name">AI Professional Skills</span><span class="cert-issuer">Global Career Accelerator @ Illinois Tech · Aug 2025</span></span>
+      </div>
+      <div class="cert">
+        <img class="cert-logo" src="assets/icons/illinois-tech.png" alt="" loading="lazy">
+        <span><span class="cert-name">Intercultural Skills</span><span class="cert-issuer">Global Career Accelerator @ Illinois Tech · Aug 2025</span></span>
+      </div>
+      <div class="cert">
+        <img class="cert-logo" src="assets/icons/illinois-tech.png" alt="" loading="lazy">
+        <span><span class="cert-name">Python and Data</span><span class="cert-issuer">Global Career Accelerator @ Illinois Tech · Aug 2025</span></span>
+      </div>
+      <div class="cert">
+        <img class="cert-logo" src="assets/icons/illinois-tech.png" alt="" loading="lazy">
+        <span><span class="cert-name">Querying Data</span><span class="cert-issuer">Global Career Accelerator @ Illinois Tech · Jun 2025</span></span>
+      </div>
     </div>
 
     <h3 class="subhead">Technical skills</h3>
     <div class="skills-grid">
-      <div class="skill" data-platform data-platform-inset="12"><span class="skill-icon"></span><span class="skill-name">Skill</span></div>
-      <div class="skill" data-platform data-platform-inset="12"><span class="skill-icon"></span><span class="skill-name">Skill</span></div>
-      <div class="skill" data-platform data-platform-inset="12"><span class="skill-icon"></span><span class="skill-name">Skill</span></div>
-      <div class="skill" data-platform data-platform-inset="12"><span class="skill-icon"></span><span class="skill-name">Skill</span></div>
-      <div class="skill" data-platform data-platform-inset="12"><span class="skill-icon"></span><span class="skill-name">Skill</span></div>
-      <div class="skill" data-platform data-platform-inset="12"><span class="skill-icon"></span><span class="skill-name">Skill</span></div>
-      <div class="skill" data-platform data-platform-inset="12"><span class="skill-icon"></span><span class="skill-name">Skill</span></div>
-      <div class="skill" data-platform data-platform-inset="12"><span class="skill-icon"></span><span class="skill-name">Skill</span></div>
-      <div class="skill" data-platform data-platform-inset="12"><span class="skill-icon"></span><span class="skill-name">Skill</span></div>
-      <div class="skill" data-platform data-platform-inset="12"><span class="skill-icon"></span><span class="skill-name">Skill</span></div>
+      <div class="skill" data-platform data-platform-inset="12"><img src="assets/icons/java.svg" alt="" loading="lazy"><span class="skill-name">Java</span></div>
+      <div class="skill" data-platform data-platform-inset="12"><img src="assets/icons/python.svg" alt="" loading="lazy"><span class="skill-name">Python</span></div>
+      <div class="skill" data-platform data-platform-inset="12"><img src="assets/icons/csharp.svg" alt="" loading="lazy"><span class="skill-name">C#</span></div>
+      <div class="skill" data-platform data-platform-inset="12"><img src="assets/icons/postgresql.svg" alt="" loading="lazy"><span class="skill-name">PostgreSQL</span></div>
+      <div class="skill" data-platform data-platform-inset="12"><img src="assets/icons/aws.svg" alt="" loading="lazy"><span class="skill-name">AWS</span></div>
+      <div class="skill" data-platform data-platform-inset="12"><img src="assets/icons/github.svg" alt="" loading="lazy"><span class="skill-name">GitHub</span></div>
+      <div class="skill" data-platform data-platform-inset="12"><img src="assets/icons/visualstudio.svg" alt="" loading="lazy"><span class="skill-name">Visual Studio</span></div>
+      <div class="skill" data-platform data-platform-inset="12"><img src="assets/icons/intellij.svg" alt="" loading="lazy"><span class="skill-name">IntelliJ IDEA</span></div>
+      <div class="skill" data-platform data-platform-inset="12"><img src="assets/icons/c.svg" alt="" loading="lazy"><span class="skill-name">C</span></div>
+      <div class="skill" data-platform data-platform-inset="12"><img src="assets/icons/assembly.svg" alt="" loading="lazy"><span class="skill-name">Assembly</span></div>
+      <div class="skill" data-platform data-platform-inset="12"><img class="wide" src="assets/icons/vivado.svg" alt="" loading="lazy"><span class="skill-name">Vivado</span></div>
+      <div class="skill" data-platform data-platform-inset="12"><img class="wide" src="assets/icons/cadence.svg" alt="" loading="lazy"><span class="skill-name">Virtuoso</span></div>
+      <div class="skill" data-platform data-platform-inset="12"><img class="wide" src="assets/icons/ltspice.png" alt="" loading="lazy"><span class="skill-name">LTspice</span></div>
+      <div class="skill" data-platform data-platform-inset="12"><img src="assets/icons/matlab.svg" alt="" loading="lazy"><span class="skill-name">MATLAB</span></div>
+      <div class="skill" data-platform data-platform-inset="12"><img src="assets/icons/windows.svg" alt="" loading="lazy"><span class="skill-name">Windows</span></div>
+      <div class="skill" data-platform data-platform-inset="12"><img src="assets/icons/microsoft-365.svg" alt="" loading="lazy"><span class="skill-name">Microsoft 365</span></div>
+      <div class="skill" data-platform data-platform-inset="12"><img src="assets/icons/google.svg" alt="" loading="lazy"><span class="skill-name">Google Workspace</span></div>
+      <div class="skill" data-platform data-platform-inset="12"><img src="assets/icons/slack.svg" alt="" loading="lazy"><span class="skill-name">Slack</span></div>
+      <div class="skill" data-platform data-platform-inset="12"><img src="assets/icons/trello.svg" alt="" loading="lazy"><span class="skill-name">Trello</span></div>
     </div>
   </div>
 </section>
@@ -677,10 +754,10 @@
 <footer id="footer">
   <!-- Level 1: contact -->
   <ul class="foot-contact" id="contact">
-    <li><a href="mailto:you@example.com">you@example.com</a></li>
-    <li><a href="tel:+15555550123">(555) 555-0123</a></li>
+    <li><a href="mailto:mkosinski2203@gmail.com">mkosinski2203@gmail.com</a></li>
+    <li><a href="tel:+17084887212">(708) 488-7212</a></li>
     <li><a href="https://github.com/xeninterloper" target="_blank" rel="noopener">GitHub</a></li>
-    <li><a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="https://www.linkedin.com/in/michael-kosinski/" target="_blank" rel="noopener">LinkedIn</a></li>
   </ul>
   <!-- Level 2: site options -->
   <ul class="foot-links">
