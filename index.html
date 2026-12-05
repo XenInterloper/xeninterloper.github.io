@@ -1884,7 +1884,8 @@
       const x = g.x + g.vx * t, y = g.y + g.vy * t - sy;
       fctx.strokeStyle = `rgba(200,240,245,${(0.55 * (1 - k)).toFixed(3)})`;
       fctx.lineWidth = 1.2;
-      fctx.beginPath(); fctx.moveTo(x, y); fctx.lineTo(x - g.vx * 0.03, y - g.vy * 0.03); fctx.stroke();
+      const tail = Math.min(t, 0.03);  // tail never trails behind the spawn point
+      fctx.beginPath(); fctx.moveTo(x, y); fctx.lineTo(x - g.vx * tail, y - g.vy * tail); fctx.stroke();
     }
 
     // pulse rings
